@@ -1,0 +1,22 @@
+[package]
+name = "harvard_realtime_ws"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1.36", features = ["full"] }
+axum = { version = "0.7", features = ["ws"] }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+# Nayi libraries database ke liye:
+sqlx = { version = "0.7", features = ["postgres", "runtime-tokio-rustls", "macros"] }
+dotenvy = "0.15"
+tower-http = { version = "0.5", features = ["trace", "cors", "fs"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.150"
+
+base64 = "0.22"
+uuid = { version = "1.8", features = ["v4"] } # Unique file names ke liye
+tower_governor = "0.3" # Rate limiting ke liye
+aes-gcm = "0.10" # Asal Taala (Encryption algorithm)
+rand = "0.8"     # Random number generator (Taale ka password banane ke liye)
